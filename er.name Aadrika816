@@ -1,0 +1,57 @@
+637665b Aadrika816 <aadrikagupta157@gmail.com>
+The light theme was generated once from style.css and then hand-edited,
+so components added later (nav bar, footer, Scam Awareness cards,
+profile card) and colours hard-coded in inline styles kept their
+dark-theme values.
+
+- Add light-mode rules for those components and for the inline dark
+  surfaces and pale text colours used in the HTML and JS templates.
+- Show the brand title and page headlines as solid text in light mode.
+- Make dialogs solid white.
+- Style the Verify page voice input button, which had no CSS.
+- Use darker fills where white text failed contrast in both themes:
+  WhatsApp buttons, verdict stamp, Groq engine button, demo login,
+  assistant send button.
+
+All four pages, the sign-in and scam detail dialogs, a scam-check
+result and the assistant panel now meet WCAG AA contrast in light mode.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+34fa644 Aadrika816 <aadrikagupta157@gmail.com>
+- Replace decorative emoji with line icons or nothing across all pages,
+  scripts, translations and backend replies; keep only the menu, close
+  and send glyphs.
+- Replace em dashes with colons, commas or full stops.
+- Drop pill shapes, purple gradients, gradient/glow buttons and
+  decorative animations (spinning chakra, floating nudge, pulsing dots).
+- Rewrite the home hero to say plainly what the tool does and replace
+  the metric cards (including the unsupported "30+ Verified" portals)
+  with plain facts.
+- Add privacy.html and terms.html, written from what the app actually
+  stores, and link them from every footer.
+- Keep the brand name as "InfoShield" in every language (the Malayalam
+  transliteration was misspelled and overflowed the header).
+- Label password toggles Show/Hide and give the assistant mic real icons.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+e0e80b4 Aadrika816 <aadrikagupta157@gmail.com>
+The tagline was squeezed into a ~110px column and wrapped to four lines,
+making the brand block taller than the 74px header so it spilled over the
+tricolour ribbon and hid the InfoShield title. The right-side controls
+also overflowed the 1200px container at every width.
+
+Clamp the tagline to two smaller lines and show it only where it fits,
+widen the header container to 1440px, size the language select to its
+content, switch to the hamburger menu at 1340px, and compact the header
+controls below 700px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+dbc6213 Aadrika816 <aadrikagupta157@gmail.com>
+Flask backend serving the citizen frontend, with a .gitignore that keeps
+.env, local databases, the virtualenv and caches out of the repo.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+

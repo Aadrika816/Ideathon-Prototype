@@ -1,0 +1,173 @@
+title |  |  | InfoShield - AI-Powered Detection of Fake Government Schemes & Misinformation
+span | navAuthLabel | auth-trigger-title | Sign In
+span | navAuthSub | auth-trigger-sub | Citizen Portal
+option |  |  | English (EN)
+option |  |  | हिन्दी (Hindi)
+option |  |  | 🇮🇳 Hinglish (Hindi in Roman)
+option |  |  | ਪੰਜਾਬੀ (Punjabi)
+option |  |  | ગુજરાતી (Gujarati)
+option |  |  | বাংলা (Bengali)
+option |  |  | தமிழ் (Tamil)
+option |  |  | తెలుగు (Telugu)
+option |  |  | ಕನ್ನಡ (Kannada)
+option |  |  | മലയാളം (Malayalam)
+option |  |  | मराठी (Marathi)
+span |  |  | Submit Message / Link
+span |  |  | AI & Scam Scan
+span |  |  | Official Portal Match
+span |  |  | Trusted Guidance
+option |  |  | 🚨 [HINGLISH] PM Kisan ₹25,000 Bonus & ₹500 Fee
+option |  |  | 🚨 [HINGLISH] PM Mudra Loan ₹1,250 Stamp Fee Scam
+option |  |  | ✅ [HINGLISH] Official PM Kisan 17vi Kist Advisory
+option |  |  | 🚨 [MISMATCH] PM Kisan ₹25,000 Claim (Real Cap: ₹6,000)
+option |  |  | 🚨 [FAKE RISK] Ayushman Golden Card ₹450 Fee Scam
+option |  |  | ✅ [GENUINE TRUE] Official Ayushman Bharat ABHA Health Notice
+option |  |  | 🚨 [FAKE RISK] SBI YONO Account Suspended APK Scam
+option |  |  | ✅ [GENUINE TRUE] Official RBI Kehta Hai & Jan Dhan DBT Advisory
+option |  |  | 🚨 [FAKE RISK] PM Free Laptop Scheme 2024 (₹299 Fee)
+option |  |  | ✅ [GENUINE TRUE] Official PM-KISAN 17th Installment DBT Notice
+option |  |  | 🚨 [FAKE RISK] Railway TTE Direct Recruitment (₹750 Fee Scam)
+option |  |  | ✅ [GENUINE TRUE] Official Staff Selection Commission (SSC) Notice
+option |  |  | 🚨 [FAKE RISK] Electricity Power Cut Disconnection Threat
+option |  |  | ✅ [GENUINE TRUE] Official PM Surya Ghar Solar Rooftop Subsidy
+option |  |  | 🚨 [FAKE RISK] PM Mudra Loan ₹10 Lakh 0% Interest (₹1,250 Stamp Fee)
+option |  |  | ✅ [GENUINE TRUE] Official PM SVANidhi & MUDRA Collateral-Free Notice
+option |  |  | 🚨 [FAKE RISK] Free 5G Smartphone Scheme (₹199 Courier Fee & Share)
+option |  |  | ✅ [GENUINE TRUE] Official National Scholarship Portal (NSP) Grant
+option |  |  | 🚨 [FAKE RISK] PM Awas Yojana House Allotment (₹1,500 File Fee)
+option |  |  | ✅ [GENUINE TRUE] Official Pradhan Mantri Awas Yojana (PMAY) Advisory
+option |  |  | 🚨 [FAKE RISK] Sukanya Samriddhi ₹5 Lakh Cash Bonus (₹500 Activation)
+option |  |  | ✅ [GENUINE TRUE] Official Sukanya Samriddhi Yojana (SSY) India Post
+option |  |  | ⚠️ [UNVERIFIED] State Youth Skill Allowance Circular
+span | activeSampleBadge | sample-tag-badge | 🚨 FAKE SCAM
+span | activeSampleTitle | sample-title-text | Ayushman Golden Card ₹450 Fee Scam
+span |  |  | 🌐 Associated Website Link / URL
+button | btnTriggerBrowse | btn btn-primary btn-sm | Choose Screenshot / Photo
+button | btnTriggerCamera | btn btn-secondary btn-sm | Camera
+span |  | dropzone-pill | 💡 Clipboard: Press
+strong |  |  | Ctrl+V
+span |  | dropzone-pill | anywhere to paste
+span | ocrFileNameBadge | badge-blue | screenshot.png
+span | ocrFileSizeBadge | badge-neutral | 0 KB
+button | btnClearOcrImg | btn-clear-preview | ✕ Change
+div | ocrStatusText | ocr-status-badge | Ready. Upload or paste your screenshot to begin optical character extraction.
+span |  |  | 🌐 Associated Website Link / URL
+span |  |  | (Optional - verify screenshot & link together):
+button | btnScanExtracted | btn btn-primary | Run AI Verification on Image & Link
+strong |  |  | Or Test with 9 Pre-Loaded Sample Screenshots
+div |  | ss-card-badge badge-red | 🚨 FAKE SCAM
+strong |  |  | Ayushman ₹450 Fee
+span |  |  | Healthcare WhatsApp Scam
+div |  | ss-card-badge badge-red | 🚨 FAKE SCAM
+strong |  |  | PM Free Laptop
+span |  |  | Welfare Viral Forward
+div |  | ss-card-badge badge-red | 🚨 FAKE SCAM
+strong |  |  | Power Cut Alert
+span |  |  | Electricity SMS Phishing
+div |  | ss-card-badge badge-red | 🚨 FAKE SCAM
+strong |  |  | Mudra ₹1,250 Stamp
+span |  |  | 0% Interest Loan Fraud
+div |  | ss-card-badge badge-red | 🚨 FAKE SCAM
+strong |  |  | Free 5G Phone
+span |  |  | ₹199 Courier Fee Trap
+div |  | ss-card-badge badge-green | ✅ GENUINE
+strong |  |  | PM-KISAN DBT
+span |  |  | Official GoI SMS Notice
+div |  | ss-card-badge badge-green | ✅ GENUINE
+strong |  |  | Ayushman ABHA
+span |  |  | Official NHA Advisory
+div |  | ss-card-badge badge-green | ✅ GENUINE
+strong |  |  | Sukanya Samriddhi
+span |  |  | India Post Official Notice
+div |  | ss-card-badge badge-green | ✅ GENUINE
+strong |  |  | PMAY Housing
+span |  |  | MoHUA Subsidy Notice
+button |  | url-chip chip-fake | 🚨 PM Laptop (.online)
+button |  | url-chip chip-fake | 🚨 Ayushman VIP (.xyz)
+button |  | url-chip chip-fake | 🚨 Mudra Loan (.top)
+button |  | url-chip chip-fake | 🚨 SBI Yono APK (.online)
+button |  | url-chip chip-fake | 🚨 Free 5G Phone (.xyz)
+button |  | url-chip chip-fake | 🚨 PMAY Allotment (.site)
+button |  | url-chip chip-genuine | ✅ PM-KISAN (.gov.in)
+button |  | url-chip chip-genuine | ✅ myScheme (.gov.in)
+button |  | url-chip chip-genuine | ✅ Ayushman NHA (.gov.in)
+button |  | url-chip chip-genuine | ✅ PM Surya Ghar (.gov.in)
+button |  | url-chip chip-genuine | ✅ Scholarships (.gov.in)
+button |  | url-chip chip-genuine | ✅ Cybercrime (.gov.in)
+button |  | url-chip chip-warning | ⚠️ Scheme News (.com)
+button |  | url-chip chip-warning | ⚠️ Sarkari News (.in)
+strong |  |  | Namaste! Welcome to InfoShield Civic Misinformation Defense.
+br |  |  | Forward any suspicious WhatsApp message, SMS link, or welfare scheme claim here. I will instantly cross-reference against official Government of India ground truth databases (
+code |  |  | myScheme.gov.in
+code |  |  | pmkisan.gov.in
+br |  |  | , PIB Fact Check) and return an Explainable AI verdict!
+span |  | wa-msg-time | Just now
+button |  | wa-chip-btn | 💰 PM Mudra Stamp Fee
+button |  | wa-chip-btn | 🌾 PM Kisan ₹25,000 Bonus
+button |  | wa-chip-btn | 💻 Free Laptop ₹299 Fee
+button |  | wa-chip-btn | 🏥 Genuine Ayushman Notice
+span | verdictBadge | verdict-badge-pill | STATUS
+span | verdictCategoryBadge | verdict-category-pill | 🏛️ Welfare Scheme
+span | verdictEngineBadge | verdict-engine-pill | ⚡ Groq LPU Cloud AI
+h3 | verdictTitle | verdict-title | Verdict Title
+p | verdictDescription | verdict-desc | Verdict explanation will show here.
+span | riskGaugeScore | risk-gauge-score | 0% Risk
+span | mismatchMultiplierBadge | mismatch-multiplier-pill | Exaggerated Claim
+p | mismatchDetails | mismatch-desc | Explanation of discrepancy.
+span | mismatchClaimedVal | vs-num text-red | ₹25,000
+span | mismatchOfficialVal | vs-num text-green | ₹6,000 / year
+span | pillarEvidenceCountBadge | pillar-count-badge | 0 Found
+p |  |  | Use this pre-filled incident template to report this fraudulent scheme to the
+strong |  |  | National Cyber Crime Reporting Portal
+p |  |  | (Helpline 1930 /
+a |  |  | cybercrime.gov.in
+h3 | modalShareCardTitle | modal-title | 🖼️ Shareable Citizen "Fake Alert" Graphic Card
+p |  |  | InfoShield connects directly to
+strong |  |  | Groq's Ultra-Fast LPU Cloud
+p |  |  | running
+code |  |  | qwen/qwen3.8-27b
+p |  |  | for instant deep reasoning, zero-shot entity extraction, and scam analysis.
+span |  |  | Key active • Model:
+strong |  |  | qwen/qwen3.8-27b
+span |  |  | on Groq LPU
+h3 | modalAuthTitle | modal-title auth-modal-title | Citizen Security Portal
+button | tabAuthLogin | auth-tab-btn active | Sign In
+button | tabAuthRegister | auth-tab-btn | Create Account
+button | btnSubmitLogin | btn btn-primary w-full btn-auth-submit | Sign In to Citizen Portal
+option |  |  | Uttar Pradesh
+option |  |  | Delhi NCT
+option |  |  | Maharashtra
+option |  |  | Punjab
+option |  |  | Haryana
+option |  |  | Rajasthan
+option |  |  | Madhya Pradesh
+option |  |  | Bihar
+option |  |  | West Bengal
+option |  |  | Karnataka
+option |  |  | Tamil Nadu
+option |  |  | Gujarat
+option |  |  | Other State / UT
+label |  | auth-form-label | Password (Min 8 characters):
+button | btnSubmitRegister | btn btn-primary w-full btn-auth-submit | Create Citizen Account & Sign In
+strong | userProfileName | auth-profile-name | Aakansha Sharma
+span | userProfileEmail | auth-profile-email | citizen@example.com
+strong |  | auth-act-val | 24+ Verified
+strong | authComplaintCount | auth-act-val | Active
+span |  |  | Encrypted Database
+p |  |  | Loading your filed incident reports...
+strong |  |  | Mini Project Id:
+div |  |  | 2026-27CSEMPID003
+strong |  |  | Department:
+br |  |  | Department of Computer Science & Engineering
+strong |  |  | Institution:
+br |  |  | ABES Institute of Technology (ABESIT), Ghaziabad
+strong |  |  | Affiliated to:
+br |  |  | Dr. A.P.J. Abdul Kalam Technical University (AKTU)
+strong |  |  | Academic Session:
+br |  |  | 2026-27
+strong |  |  | Aakansha Sharma
+li |  |  | (Roll No: 2502900100003)
+strong |  |  | Aadrika
+li |  |  | (Roll No: 2502900100002)
+strong |  |  | Aditi Rai
+li |  |  | (Roll No: 2502900100017)

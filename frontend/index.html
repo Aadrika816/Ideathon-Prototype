@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoShield - AI Verification of Government Schemes & Misinformation</title>
+  <meta name="description" content="InfoShield is a citizen-first AI verification platform to detect fake government schemes, fraudulent WhatsApp forwards, and phishing links against verified Government of India databases.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("infoshield-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/clean.css">
+</head>
+<body>
+
+  <!-- Indian National Tiranga Top Ribbon -->
+  <div class="tiranga-top-ribbon" role="presentation" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-link" title="InfoShield Home">
+          <img src="assets/logo.jpg" alt="InfoShield Shield Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="appTitle">InfoShield</span>
+            <span class="brand-civic-tagline" data-i18n="brandCivicTagline">National Misinformation Defense • India </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Clean Navigation -->
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="index.html#scamAwarenessCentre" class="nav-link">Scam Awareness</a>
+        <a href="verify.html" class="nav-link">Verify Scheme</a>
+        <a href="schemes.html" class="nav-link">Schemes Directory</a>
+        <a href="report.html" class="nav-link">Report Fraud (1930)</a>
+      </nav>
+
+      <!-- Right Action: Citizen Portal & Multilingual Switcher -->
+      <div class="nav-right-actions">
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="Colour theme" title="Switch colour theme">
+          <button type="button" class="theme-opt" id="themeBtnLight" data-theme-choice="light"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr-only">Light theme</span></button>
+          <button type="button" class="theme-opt" id="themeBtnDark" data-theme-choice="dark"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="sr-only">Dark theme</span></button>
+        </div>
+        <button type="button" class="citizen-auth-trigger" id="btnCitizenAuth" title="Citizen Account & Incident Filing">
+          <span class="auth-trigger-avatar" id="navAuthAvatar"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          <span class="auth-trigger-text">
+            <span class="auth-trigger-title" id="navAuthLabel">Sign In</span>
+          </span>
+        </button>
+        <div class="lang-selector-box" title="Select Indian Language / ਭਾਸ਼ਾ ਚੁਣੋ">
+          
+          <select id="langSelect" class="lang-select-input" aria-label="Select Indian Language">
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="hi-latn">Hinglish</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="bn">বাংলা</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="padding: 70px 0 50px 0; text-align: center;">
+    <div class="container" style="max-width: 960px;">
+      
+      <div class="patriotic-motto-row" style="margin-bottom: 20px;">
+        <div class="patriotic-pill" style="padding: 6px 18px; font-size: 0.86rem;">
+          <span class="patriotic-tag" style="background: none; border: none; padding: 0; color: #fed7aa;">
+            Satyameva Jayate
+          </span>
+        </div>
+      </div>
+
+      <h1 class="hero-headline" style="font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 18px; color: #ffffff;">
+        Check a government scheme message before you trust it
+      </h1>
+
+      <p class="hero-subheadline" style="font-size: 1.15rem; color: var(--text-muted); max-width: 760px; margin: 0 auto 36px auto; line-height: 1.65;">
+        Paste a WhatsApp or SMS forward, upload a screenshot, or enter a link. InfoShield looks for common scam signs, compares the claim with official .gov.in and .nic.in sources, and shows you the reasons behind its result.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px;">
+        <a href="verify.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1.05rem; font-weight: 700; border-radius: var(--radius-full); box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);">
+          Check a message
+        </a>
+        <a href="#scamAwarenessCentre" class="btn btn-secondary" style="padding: 14px 28px; font-size: 1.05rem; font-weight: 600; border-radius: var(--radius-full);">
+          Learn common scams
+        </a>
+        <a href="schemes.html" class="btn btn-outline" style="padding: 14px 28px; font-size: 1.05rem; font-weight: 600; border-radius: var(--radius-full);">
+          Browse official schemes
+        </a>
+      </div>
+
+      <!-- What it checks (plain facts, no metrics) -->
+      <ul class="home-facts">
+        <li><strong>Three ways to check</strong><span>Message text, a screenshot, or a website link</span></li>
+        <li><strong>Official sources</strong><span>Compared with .gov.in and .nic.in portals</span></li>
+        <li><strong>Reasons shown</strong><span>Every result lists the signs it found</span></li>
+        <li><strong>Helpline 1930</strong><span>National cyber fraud helpline</span></li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section style="padding: 60px 0; background: rgba(11, 21, 40, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+    <div class="container" style="max-width: 1100px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <span class="section-kicker">SIMPLE & FAST VERIFICATION</span>
+        <h2 style="color: #ffffff; font-size: 2rem; font-weight: 800; margin-top: 6px;">How InfoShield Protects You</h2>
+        <p style="color: var(--text-muted); font-size: 1rem; max-width: 600px; margin: 8px auto 0;">
+          Three simple steps to verify any forwarded scheme message before trusting or sharing.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <!-- Step 1 -->
+        <div style="background: rgba(11, 21, 40, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-lg); padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.35); color: #38bdf8; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            1
+          </div>
+          <h3 style="color: #ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Submit Claim or Notice</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+            Paste suspicious WhatsApp or SMS text, upload a screenshot or poster flyer, or enter a questionable website link.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="background: rgba(11, 21, 40, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-lg); padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 153, 51, 0.15); border: 1px solid rgba(255, 153, 51, 0.35); color: #fed7aa; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            2
+          </div>
+          <h3 style="color: #ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">AI & Knowledge Base Scan</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+            InfoShield scans for red flags (registration fees, urgent deadlines, unofficial domains) and matches against verified GoI portals.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="background: rgba(11, 21, 40, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-lg); padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
+            3
+          </div>
+          <h3 style="color: #ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Get Clear Verdict & Links</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6;">
+            Receive an instant verdict (Genuine, Caution, or Fake), the authentic <code>.gov.in</code> link, and a pre-filled 1930 incident report.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SCAM AWARENESS CENTRE (4 Minimal, Citizen-Friendly Subsections)
+       ========================================================================== -->
+  <section id="scamAwarenessCentre" class="sac-section">
+    <div class="container sac-container">
+
+      <!-- Section Heading & Quick Subsection Navigation -->
+      <div class="sac-header">
+        <span class="section-kicker">CITIZEN DIGITAL SAFETY HUB</span>
+        <h2 class="sac-main-title">Scam Awareness Centre</h2>
+        <p class="sac-main-subtitle">
+          Simple guides to understand common online scams, stay updated with verified warnings, and learn basic digital safety.
+        </p>
+        <nav class="sac-subnav" aria-label="Scam Awareness Subsections">
+          <a href="#sacCategories" class="sac-subnav-link">Common Scam Categories</a>
+          <a href="#sacAlerts" class="sac-subnav-link">Latest Verified Alerts</a>
+          <a href="#sacSafetyTips" class="sac-subnav-link">Stay Safe Online</a>
+          <a href="#sacAdvisories" class="sac-subnav-link">Government Advisories</a>
+        </nav>
+      </div>
+
+      <!-- SUBSECTION A: Common Scam Categories (6 Cards) -->
+      <div id="sacCategories" class="sac-subsection">
+        <div class="sac-subsection-head">
+          <div>
+            <h3 class="sac-subsection-title">Common Scam Categories</h3>
+            <p class="sac-subsection-desc">Six common types of online fraud in India. Click "Learn more" for a simple example, warning signs, and a safety tip.</p>
+          </div>
+        </div>
+        <div id="sacCategoriesGrid" class="sac-grid-3"></div>
+      </div>
+
+      <!-- SUBSECTION B: Latest Verified Scam Alerts (Max 3 Alerts) -->
+      <div id="sacAlerts" class="sac-subsection">
+        <div class="sac-subsection-head">
+          <div>
+            <h3 class="sac-subsection-title">Latest Verified Scam Alerts</h3>
+            <p class="sac-subsection-desc">Recent scam warnings checked against official government fact-check portals.</p>
+          </div>
+          <a href="verify.html" class="btn btn-outline btn-sm">Verify a Suspicious Message</a>
+        </div>
+        <div id="sacAlertsGrid" class="sac-grid-3"></div>
+      </div>
+
+      <!-- SUBSECTION C: Stay Safe Online (4 Simple Tips + 3-Question Quiz Button) -->
+      <div id="sacSafetyTips" class="sac-subsection sac-tips-panel">
+        <div class="sac-subsection-head">
+          <div>
+            <h3 class="sac-subsection-title">Stay Safe Online</h3>
+            <p class="sac-subsection-desc">Four essential habits to protect your money and personal information every day.</p>
+          </div>
+          <button type="button" id="btnOpenScamQuiz" class="btn btn-primary btn-sm sac-quiz-trigger-btn">
+            Test Your Knowledge
+          </button>
+        </div>
+        <div id="sacTipsGrid" class="sac-grid-4"></div>
+      </div>
+
+      <!-- SUBSECTION D: Government Advisories (Max 3 Official Advisory Cards) -->
+      <div id="sacAdvisories" class="sac-subsection" style="margin-bottom: 0;">
+        <div class="sac-subsection-head">
+          <div>
+            <h3 class="sac-subsection-title">Government Advisories</h3>
+            <p class="sac-subsection-desc">Official cybersecurity and fact-check guidelines from verified Government of India sources.</p>
+          </div>
+        </div>
+        <div id="sacAdvisoriesGrid" class="sac-grid-3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scam Category "Learn more" Detail Modal -->
+  <div id="sacDetailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sacDetailTitle">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="sacDetailIcon" hidden></span>
+          <h3 id="sacDetailTitle" class="modal-title" style="color: #ffffff; font-size: 1.2rem;">Scam Category</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseSacDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="sacDetailBody" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; line-height: 1.55;"></div>
+    </div>
+  </div>
+
+  <!-- "Test Your Knowledge" 3-Question Multiple-Choice Quiz Modal -->
+  <div id="sacQuizModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sacQuizTitle">
+    <div class="modal-content" style="max-width: 560px;">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 14px;">
+        <div>
+          <span style="font-size: 0.74rem; color: #38bdf8; font-weight: 800; text-transform: uppercase;">Quick Safety Check</span>
+          <h3 id="sacQuizTitle" class="modal-title" style="color: #ffffff; font-size: 1.22rem;">Test Your Knowledge: Spot the Scam</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseSacQuizModal" aria-label="Close Quiz">&times;</button>
+      </div>
+      <div id="sacQuizBody" style="display: flex; flex-direction: column; gap: 16px; max-height: 70vh; overflow-y: auto; padding-right: 4px;"></div>
+    </div>
+  </div>
+
+  <!-- Academic Project Details Banner -->
+  <section style="padding: 40px 0; background: rgba(11, 21, 40, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.06);">
+    <div class="container" style="max-width: 1100px;">
+      <div style="background: rgba(14, 165, 233, 0.08); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <span style="color: #38bdf8; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px;">Academic Mini Project Details</span>
+          <div style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-top: 2px;">
+            Department of Computer Science & Engineering • ABESIT, Ghaziabad (AKTU)
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px;">
+            Project ID: <code>2026-27CSEMPID003</code> • Presented by: Aakansha Sharma, Aadrika, Aditi Rai
+          </div>
+        </div>
+        <a href="report.html" class="btn btn-primary btn-sm">
+          Cyber Crime Helpline: 1930
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citizen Authentication Modal -->
+  <div id="citizenAuthModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+    <div class="modal-content auth-modal-card" style="max-width: 520px;">
+      <div class="modal-header auth-modal-header">
+        <div class="auth-modal-title-box">
+          <span class="auth-modal-badge" data-i18n="authModalBadge">National Cyber Defense</span>
+          <h3 id="modalAuthTitle" class="modal-title auth-modal-title">
+            Citizen Security Portal
+          </h3>
+          <p class="auth-modal-subtitle" data-i18n="authModalSubtitle">Access your verified incident filings & AI fraud defense record</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseAuthModal" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <div id="authGuestView">
+        <div class="auth-demo-shortcut-banner">
+          <div class="demo-shortcut-text">
+            <strong data-i18n="demoShortcutTitle">Instant Evaluator Access</strong>
+            <span data-i18n="demoShortcutDesc">Test the full Citizen Portal without typing credentials</span>
+          </div>
+          <button type="button" class="btn-demo-quickfill" id="btnDemoLogin" data-i18n="btnDemoLogin">
+            1-Click Demo Login
+          </button>
+        </div>
+        <div class="auth-tabs-nav">
+          <button type="button" class="auth-tab-btn active" id="tabAuthLogin">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabAuthRegister">Create Account</button>
+        </div>
+        <div id="authStatusAlert" class="auth-status-msg hidden"></div>
+        <form id="formLogin" class="auth-form-body" onsubmit="return false;">
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="loginEmail" data-i18n="labelEmail">Citizen ID / Email:</label>
+            <div class="auth-input-wrapper">
+              <input type="text" id="loginEmail" class="auth-form-input has-icon" placeholder="Enter ID or email" required autocomplete="username">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="loginPassword" data-i18n="labelPassword">Password:</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="loginPassword" class="auth-form-input has-icon has-toggle" placeholder="Enter password" required autocomplete="current-password">
+              <button type="button" class="btn-toggle-password" id="btnToggleLoginPass" title="Toggle password">Show</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary w-full btn-auth-submit" id="btnSubmitLogin">
+            Sign In to Citizen Portal
+          </button>
+        </form>
+
+        <form id="formRegister" class="auth-form-body hidden" onsubmit="return false;">
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regName">Full Name:</label>
+            <div class="auth-input-wrapper">
+              <input type="text" id="regName" class="auth-form-input has-icon" placeholder="e.g. Rajesh Kumar" required autocomplete="name">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regEmail">Citizen ID / Email:</label>
+            <div class="auth-input-wrapper">
+              <input type="text" id="regEmail" class="auth-form-input has-icon" placeholder="e.g. rajesh@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regPassword">Password (min 6 chars):</label>
+            <div class="auth-input-wrapper">
+              <input type="password" id="regPassword" class="auth-form-input has-icon has-toggle" placeholder="Create a secure password" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" id="btnToggleRegPass" title="Toggle password">Show</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary w-full btn-auth-submit" id="btnSubmitRegister">
+            Create Citizen Account & Sign In
+          </button>
+        </form>
+      </div>
+
+      <div id="authUserView" class="hidden">
+        <div class="auth-profile-card">
+          <div class="auth-profile-avatar-box"><span class="auth-profile-avatar-text" id="userProfileAvatar">AS</span></div>
+          <div class="auth-profile-details">
+            <div class="auth-profile-name-row"><strong id="userProfileName" class="auth-profile-name">Citizen</strong></div>
+            <span id="userProfileEmail" class="auth-profile-email">citizen@example.com</span>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCloseAuthModalSuccess">Close</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnQuickLogout" style="font-size: 0.78rem; padding: 4px 10px; color: #ef4444;">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand-header">
+          <img src="assets/logo.jpg" alt="InfoShield Logo" class="footer-logo">
+          <strong>InfoShield </strong>
+        </div>
+        <p class="footer-desc" data-i18n="footerText">
+          National Citizen Safety Initiative • AI-Powered Detection of Fake Government Schemes & Misinformation.
+        </p>
+        <div class="footer-helpline-box">
+          <span class="helpline-badge">National Cyber Helpline: <strong>1930</strong></span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="helpline-link">cybercrime.gov.in ↗</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Verification Tools</h4>
+        <ul>
+          <li><a href="verify.html">AI Message Verifier</a></li>
+          <li><a href="verify.html#ocr">Screenshot OCR Scanner</a></li>
+          <li><a href="schemes.html">Official Schemes Directory</a></li>
+          <li><a href="report.html">Report Fraud (1930)</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Citizen Resources</h4>
+        <ul>
+          <li><a href="schemes.html">myScheme Central Portal</a></li>
+          <li><a href="report.html">1930 Cyber Protocol</a></li>
+          <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in ↗</a></li>
+          <li><a href="https://factcheck.pib.gov.in" target="_blank" rel="noopener noreferrer">PIB Fact Check ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Academic Project</h4>
+        <ul>
+          <li><span>ABESIT Ghaziabad</span></li>
+          <li><span>AKTU Lucknow</span></li>
+          <li><span>Session 2026-27</span></li>
+          <li><span>CSE Department</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="container footer-bottom-inner">
+        <span>Digital India • Dr. A.P.J. Abdul Kalam Technical University (AKTU) • ABESIT CSE</span>
+        <span>Mini Project ID: <code>2026-27CSEMPID003</code></span>
+        <nav class="footer-legal" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Notification Toast -->
+  <div id="globalToast" class="global-toast hidden" role="alert" aria-live="polite">
+    <span class="global-toast-icon" id="globalToastIcon" hidden></span>
+    <span class="global-toast-msg" id="globalToastMsg">Successfully Signed in!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data/schemes.js"></script>
+  <script src="js/data/scam_database.js"></script>
+  <script src="js/data/translations.js"></script>
+  <script src="js/data/translations_dravidian.js"></script>
+  <script src="js/data/translations_ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/groq.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

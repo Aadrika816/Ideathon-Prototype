@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Scheme Verifier - InfoShield</title>
+  <meta name="description" content="Verify suspicious government schemes, WhatsApp forwards, screenshots, and links against verified Government of India databases.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("infoshield-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/clean.css">
+
+  <!-- Tesseract.js (On-Device Client Optical Character Recognition Engine) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- Indian National Tiranga Top Ribbon -->
+  <div class="tiranga-top-ribbon" role="presentation" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-link" title="InfoShield Home">
+          <img src="assets/logo.jpg" alt="InfoShield Shield Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="appTitle">InfoShield</span>
+            <span class="brand-civic-tagline" data-i18n="brandCivicTagline">National Misinformation Defense • India</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Clean Navigation -->
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#scamAwarenessCentre" class="nav-link">Scam Awareness</a>
+        <a href="verify.html" class="nav-link active">Verify Scheme</a>
+        <a href="schemes.html" class="nav-link">Schemes Directory</a>
+        <a href="report.html" class="nav-link">Report Fraud (1930)</a>
+      </nav>
+
+      <!-- Right Action: Citizen Portal & Multilingual Switcher -->
+      <div class="nav-right-actions">
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="Colour theme" title="Switch colour theme">
+          <button type="button" class="theme-opt" id="themeBtnLight" data-theme-choice="light"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr-only">Light theme</span></button>
+          <button type="button" class="theme-opt" id="themeBtnDark" data-theme-choice="dark"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="sr-only">Dark theme</span></button>
+        </div>
+        <button type="button" class="citizen-auth-trigger" id="btnCitizenAuth" title="Citizen Account & Incident Filing">
+          <span class="auth-trigger-avatar" id="navAuthAvatar"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          <span class="auth-trigger-text">
+            <span class="auth-trigger-title" id="navAuthLabel">Sign In</span>
+          </span>
+        </button>
+        <div class="lang-selector-box" title="Select Indian Language / ਭਾਸ਼ਾ ਚੁਣੋ">
+          <span class="lang-icon"></span>
+          <select id="langSelect" class="lang-select-input" aria-label="Select Indian Language">
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="hi-latn">Hinglish</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="bn">বাংলা</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+          <span>☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero Header -->
+  <section class="page-header-banner" style="padding: 40px 0 24px 0;">
+    <div class="container" style="text-align: center;">
+      <div class="page-badge-pill" style="margin-bottom: 12px;">
+        <span>AI Misinformation Verification Studio</span>
+      </div>
+      <h1 class="page-headline" style="font-size: 2.3rem;">Verify Government Schemes & Claims</h1>
+      <p class="page-subheadline" style="max-width: 680px; margin: 0 auto;">
+        Paste text from WhatsApp or SMS, upload a screenshot flyer, or check a website link to get an instant, explainable authenticity verdict.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main AI Verifier Workspace Section -->
+  <main class="container" id="verifierSection" style="margin-bottom: 60px;">
+    <section class="workspace-wrapper" aria-label="Verification Workspace">
+      
+      <!-- AI Engine Selector Bar -->
+      <div class="ai-engine-control-bar">
+        <div class="engine-control-left">
+          <span class="engine-control-title" data-i18n="engineControlTitle">Verification Engine:</span>
+          <div class="engine-button-group" role="group" aria-label="AI Engine Selection">
+            <button type="button" class="engine-select-btn" id="btnEngineLocal" title="Local Deterministic Heuristic & Knowledge Engine">
+              <span class="engine-icon"></span>
+              <span class="engine-name" data-i18n="engineLocalName">Local Civic Engine</span>
+              <span class="engine-pill local-pill" data-i18n="engineLocalPill">Offline • 0ms</span>
+            </button>
+            <button type="button" class="engine-select-btn active" id="btnEngineGroq" title="Groq LPU Cloud Inference (Qwen 3.8 LLM)">
+              <span class="engine-icon"></span>
+              <span class="engine-name" data-i18n="engineGroqName">Groq Cloud AI</span>
+              <span class="engine-pill groq-pill" data-i18n="engineGroqPill">Qwen 3.8 • LPU</span>
+            </button>
+          </div>
+        </div>
+        <div class="engine-control-right">
+          <div class="engine-status-chip" id="engineStatusChip">
+            <span class="status-pulse-dot"></span>
+            <span class="status-label" id="engineStatusLabel" data-i18n="engineStatusGroq">Groq Cloud AI Active</span>
+          </div>
+          <button type="button" class="btn-api-settings" id="btnOpenGroqModal" title="Configure Groq API Key" data-i18n="btnKeyConfig">
+ Key
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean 2-Mode Switcher: Text Claim vs Screenshot OCR -->
+      <div class="workspace-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="message" role="tab" id="tab-message-btn">
+          <span class="tab-icon"></span>
+          <span data-i18n="tabMessage">Message / Text Claim</span>
+        </button>
+        <button class="tab-btn" data-tab="ocr" role="tab" id="tab-ocr-btn">
+          <span class="tab-icon"></span>
+          <span data-i18n="tabScreenshot">Screenshot / Poster OCR</span>
+        </button>
+      </div>
+
+      <div class="tab-content-area">
+        <!-- Tab 1: Message / Text Verification -->
+        <div class="tab-pane active" id="tabPane-message" role="tabpanel">
+
+          <!-- Smart Keyword-Based Government Scheme Search Box -->
+          <div class="verify-keyword-search-panel" id="verifyKeywordSearchPanel" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(17, 32, 59, 0.85) 100%); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius-md); padding: 20px; margin-bottom: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <span style="font-size: 0.75rem; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px;">Smart Keyword Database Search</span>
+                <h3 style="color: #ffffff; font-size: 1.15rem; font-weight: 700; margin-top: 2px;">Find Verified Government Schemes & Scholarships by Keyword</h3>
+              </div>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Supports English, हिन्दी & Hinglish + Typo Tolerance</span>
+            </div>
+
+            <!-- Search Input Row -->
+            <form id="verifyKeywordSearchForm" onsubmit="return false;" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+              <div style="flex: 1; min-width: 240px; position: relative;">
+                <input
+                  type="text"
+                  id="verifyKeywordSearchInput"
+                  class="input-control"
+                  placeholder="Enter a keyword (e.g. Education, Farmers, Kisan, Women, Healthcare, Housing, Business, किसान, छात्रवृत्ति)..."
+                  autocomplete="off"
+                  aria-label="Search government schemes by keyword"
+                  style="width: 100%; padding: 12px 16px; font-size: 0.94rem;">
+              </div>
+              <button type="submit" id="btnVerifyKeywordSearch" class="btn btn-primary btn-sm" style="padding: 10px 20px; font-weight: 700;">
+                Search Schemes
+              </button>
+              <button type="button" id="btnVerifyKeywordClear" class="btn btn-secondary btn-sm" style="padding: 10px 16px;">
+                ✕ Clear Search
+              </button>
+            </form>
+
+            <!-- Suggested Search Keywords Bar -->
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span style="font-size: 0.78rem; font-weight: 700; color: #fed7aa;">Suggested Keywords:</span>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Education">Education</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Farmers">Farmers</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Women">Women</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Healthcare">Healthcare</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Housing">Housing</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Employment">Employment</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Students">Students</button>
+              <button type="button" class="cat-filter-btn verify-kw-chip" data-kw="Business">Business</button>
+            </div>
+
+            <!-- Live Search Results Container -->
+            <div id="verifyKeywordResultsSection" class="hidden" style="margin-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 18px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                <span id="verifyKeywordResultsSummary" style="font-size: 0.88rem; font-weight: 700; color: #38bdf8;">Matching Schemes</span>
+                <span style="font-size: 0.76rem; color: #6ee7b7;">Ground-Truth Database Results (Sorted by Relevance)</span>
+              </div>
+              <div id="verifyKeywordResultsGrid" class="schemes-grid"></div>
+            </div>
+          </div>
+          
+          <!-- Category Filter Bar -->
+          <div class="category-filter-bar">
+            <span class="category-filter-label" data-i18n="filterCategoryLabel">Filter Category:</span>
+            <div class="cat-filter-pills" id="catFilterPills">
+              <button type="button" class="cat-filter-btn active" data-category="all" data-i18n="catAll">All (22)</button>
+              <button type="button" class="cat-filter-btn" data-category="healthcare" data-i18n="catHealthcare">Healthcare</button>
+              <button type="button" class="cat-filter-btn" data-category="banking" data-i18n="catBanking">Banking & KYC</button>
+              <button type="button" class="cat-filter-btn" data-category="welfare" data-i18n="catWelfare">Farming & Welfare</button>
+              <button type="button" class="cat-filter-btn" data-category="jobs" data-i18n="catJobs">Jobs & Careers</button>
+              <button type="button" class="cat-filter-btn" data-category="utility" data-i18n="catUtility">Power & Utilities</button>
+              <button type="button" class="cat-filter-btn" data-category="loans" data-i18n="catLoans">MSME Loans</button>
+              <button type="button" class="cat-filter-btn" data-category="tech" data-i18n="catTech">Student Tech</button>
+              <button type="button" class="cat-filter-btn" data-category="housing" data-i18n="catHousing">Housing & PMAY</button>
+              <button type="button" class="cat-filter-btn" data-category="women" data-i18n="catWomen">Women & Child</button>
+            </div>
+          </div>
+
+          <!-- Sample Selection Row -->
+          <div class="sample-picker-row">
+            <div class="sample-dropdown-box" style="flex: 1;">
+              <select id="sampleSelectDropdown" class="sample-select-dropdown" aria-label="Select from real-world samples">
+                <option value="" data-i18n="sampleSelectPrompt">Choose from 22 Real-World Preset Samples (Click to Load)...</option>
+                <optgroup label="Hinglish Dialect & Benefit Mismatch (Evaluator Favorites)">
+                  <option value="hinglish_kisan_fake">[HINGLISH] PM Kisan ₹25,000 Bonus & ₹500 Fee</option>
+                  <option value="hinglish_mudra_fake">[HINGLISH] PM Mudra Loan ₹1,250 Stamp Fee Scam</option>
+                  <option value="hinglish_solar_fake">[HINGLISH] PM Surya Ghar 100% Free Solar Roof + ₹2,000</option>
+                  <option value="hinglish_sbi_fake">[HINGLISH] SBI Yono Account Blocked APK Phishing</option>
+                  <option value="hinglish_gas_fake">[HINGLISH] Ujjwala Yojana Free Gas Cylinder ₹350 Fee</option>
+                  <option value="hinglish_pmay_genuine">[HINGLISH] Official PMAY-Gramin ₹1.2 Lakh DBT</option>
+                  <option value="hinglish_ayushman_genuine">[HINGLISH] Official Ayushman Bharat 100% Free Advisory</option>
+                </optgroup>
+                <optgroup label="High-Risk Viral Scams (PIB Debunked)">
+                  <option value="fake_laptop">PM Free Laptop Scheme 2024 (₹299 Courier Fee)</option>
+                  <option value="fake_ayushman">Ayushman VIP Golden Card (₹450 Delivery Fee)</option>
+                  <option value="fake_electricity">Electricity Disconnection Notice (Pay ₹15 on WhatsApp)</option>
+                  <option value="fake_kanya">Kanya Sumangala ₹50,000 Cash Grant (Share in 5 Groups)</option>
+                  <option value="fake_smartphone">PM Free Smartphone Yojana (₹199 Delivery Trap)</option>
+                  <option value="fake_railway_job">Indian Railway Direct TTE Recruitment (₹850 Fee)</option>
+                  <option value="fake_aadhaar_loan">PM Loan Yojana Instant Approval (₹2,100 Insurance)</option>
+                  <option value="fake_pan_aadhaar">Income Tax Department Urgent PAN Penalty ₹1,000</option>
+                </optgroup>
+                <optgroup label="Authentic Government Schemes (myScheme Verified)">
+                  <option value="genuine_pmkisan">PM-KISAN: Official DBT 16th Installment Notice</option>
+                  <option value="genuine_ayushman">Ayushman Bharat: Official Free Hospitalization Notice</option>
+                  <option value="genuine_suryaghar">PM Surya Ghar: Official Rooftop Solar Portal Notice</option>
+                  <option value="genuine_mudra">PM Mudra Yojana: Official Zero Processing Fee Advisory</option>
+                  <option value="genuine_sukanya">Sukanya Samriddhi: Official India Post 8.2% Interest</option>
+                  <option value="genuine_nsp">National Scholarship Portal: Official Merit Scholarship</option>
+                  <option value="genuine_pmay">PM Awas Yojana: Official MoHUA Subsidy Notice</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="sample-quick-buttons">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnQuickScam" title="Load High-Impact Scam Sample">
+                Load Fake Scam
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnQuickGenuine" title="Load Official Genuine Notice">
+                Load Genuine Scheme
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Sample Context Banner -->
+          <div id="activeSampleBanner" class="active-sample-banner hidden">
+            <div class="active-sample-info">
+              <span id="activeSampleBadge" class="sample-badge badge-red">EVALUATOR TEST CASE</span>
+              <strong id="activeSampleTitle">Sample Title</strong>
+              <span id="activeSampleCategory" class="sample-cat-tag">Farming & Welfare</span>
+            </div>
+            <button type="button" class="btn-dismiss-sample" id="btnDismissActiveSample" title="Clear Sample and type own text">✕ Clear</button>
+          </div>
+
+          <!-- Textarea Input Box -->
+          <div class="message-input-wrapper">
+            <div class="textarea-header-bar">
+              <label for="messageInput" class="input-label" data-i18n="inputLabel">
+                Paste WhatsApp forward, SMS message, scheme flyer text, or news claim:
+              </label>
+              <button type="button" class="btn-voice-input" id="btnVoiceInput" title="Speak into microphone (Web Speech Recognition)">
+                <span class="mic-icon"></span> <span data-i18n="btnVoiceInput">Voice Input</span>
+              </button>
+            </div>
+
+            <!-- Voice Recording Visualizer Banner -->
+            <div id="voiceRecordingBanner" class="voice-recording-banner hidden">
+              <div class="voice-pulse-ring"></div>
+              <span id="voiceStatusText" class="voice-status-text">Listening... Speak your doubt in Hindi or English...</span>
+              <button type="button" class="btn-stop-voice" id="btnStopVoice">Done Speaking</button>
+            </div>
+
+            <textarea 
+              id="messageInput" 
+              class="textarea-control" 
+              placeholder="Paste suspicious WhatsApp forward, SMS, scheme benefit claim, or viral post here... e.g. 'PM Kisan me 25,000 bonus mil raha hai, turant 500 rs fee is link pe bhejo...' or click a preset sample above!"
+              data-i18n-placeholder="inputPlaceholder"></textarea>
+
+            <!-- Associated Website Link Input -->
+            <div class="associated-link-row" style="margin-top: 10px;">
+              <label for="msgAssociatedUrl" class="input-label" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <span>Associated Link / Domain <span style="font-weight: 400; color: var(--text-muted);">(Optional - if message contains a link to check):</span></span>
+              </label>
+              <div class="input-with-icon">
+                <span class="input-prefix-icon"></span>
+                <input 
+                  type="url" 
+                  id="msgAssociatedUrl" 
+                  class="input-control" 
+                  placeholder="e.g. http://pm-laptop-yojana.online or https://pmkisan.gov.in"
+                  style="padding-left: 38px;">
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-action-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnClearMessage" data-i18n="btnClear">
+                Clear
+              </button>
+              <button type="button" class="btn btn-primary" id="btnScanMessage">
+                <span data-i18n="btnVerify">Run AI Misinformation Verification</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tab 2: Screenshot & Photo OCR Scanner -->
+        <div class="tab-pane" id="tabPane-ocr" role="tabpanel">
+          <div class="ocr-user-upload-hero">
+            <div class="ocr-hero-header">
+              <div class="ocr-hero-title-group">
+                <span class="ocr-hero-badge" data-i18n="ocrHeroBadge">Citizen Evidence Upload</span>
+                <h3 class="ocr-hero-title" data-i18n="ocrHeroTitle">Upload Screenshot, Photo, or Notice for AI Optical Verification</h3>
+                <p class="ocr-hero-desc" data-i18n="ocrHeroDesc">
+                  Upload your own mobile screenshot, WhatsApp forward, poster photo, or SMS. InfoShield extracts the text using Optical Character Recognition (OCR), audits any associated links, and cross-references authentic Government of India scheme databases.
+                </p>
+              </div>
+              <div class="ocr-quick-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btnTriggerBrowse">
+                  Choose Screenshot / Photo
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnTriggerCamera" title="Capture photo using device camera">
+                  Camera
+                </button>
+              </div>
+            </div>
+
+            <div class="ocr-layout" style="margin-top: 16px;">
+              <!-- Left: Dropzone & Image Preview -->
+              <div class="ocr-input-col">
+                <div class="dropzone-box" id="ocrDropzone">
+                  <div class="dropzone-inner">
+                    <span class="dropzone-icon"></span>
+                    <h4 class="dropzone-main-text" data-i18n="dropzoneMainText">Drag & drop your screenshot or photo here</h4>
+                    <p class="dropzone-sub" data-i18n="dropzoneSub">or click to browse from device (JPG, PNG, WEBP, up to 10MB)</p>
+                    <div class="dropzone-hints">
+                      <span class="dropzone-pill">Clipboard: Press <strong>Ctrl+V</strong> anywhere to paste</span>
+                      <span class="dropzone-pill" data-i18n="dropzonePillAuto">Auto OCR in English + Hindi</span>
+                    </div>
+                  </div>
+                  <input type="file" id="ocrFileInput" accept="image/*" style="display: none;">
+                  <input type="file" id="ocrCameraInput" accept="image/*" capture="environment" style="display: none;">
+                </div>
+
+                <!-- Live Image Preview Card -->
+                <div class="ocr-preview-container hidden" id="ocrPreviewWrapper">
+                  <div class="ocr-preview-header">
+                    <div class="ocr-preview-meta">
+                      <span class="badge-blue" id="ocrFileNameBadge">screenshot.png</span>
+                      <span class="badge-neutral" id="ocrFileSizeBadge">0 KB</span>
+                    </div>
+                    <button type="button" class="btn-clear-preview" id="btnClearOcrImg" title="Remove image">✕ Change</button>
+                  </div>
+                  <div class="ocr-preview-img-box">
+                    <img id="ocrPreviewImg" class="ocr-preview-img" alt="Uploaded Screenshot Preview">
+                    <div class="laser-scanner-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: OCR Extracted Text & Associated Link -->
+              <div class="ocr-output-col">
+                <div id="ocrStatusText" class="ocr-status-badge">
+                  Ready. Upload or paste your screenshot to begin optical character extraction.
+                </div>
+
+                <div class="ocr-progress-container hidden" id="ocrProgressContainer">
+                  <div class="ocr-progress-bar" id="ocrProgressBar" style="width: 0%;"></div>
+                </div>
+
+                <label for="ocrExtractedText" class="input-label" style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                  <span data-i18n="ocrExtractedLabel">Extracted Text from Image (OCR):</span>
+                  <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: normal;" data-i18n="ocrEditableTag">Editable</span>
+                </label>
+                <textarea 
+                  id="ocrExtractedText" 
+                  class="textarea-control" 
+                  style="min-height: 120px;" 
+                  placeholder="Extracted text from your screenshot or photo will appear here automatically. You can also edit or type additional details..." data-i18n-placeholder="ocrExtractedPlaceholder"></textarea>
+
+                <div class="associated-link-row" style="margin-top: 10px;">
+                  <label for="ocrAssociatedUrl" class="input-label" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                    <span>Associated Website Link / URL <span style="font-weight: 400; color: var(--text-muted);">(Optional):</span></span>
+                  </label>
+                  <div class="input-with-icon">
+                    <span class="input-prefix-icon"></span>
+                    <input 
+                      type="url" 
+                      id="ocrAssociatedUrl" 
+                      class="input-control" 
+                      placeholder="e.g. http://ayushman-card-free.xyz/apply-now or https://pmkisan.gov.in"
+                      style="padding-left: 38px;">
+                  </div>
+                </div>
+
+                <div class="form-action-row" style="margin-top: 14px;">
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnClearOcr" data-i18n="btnClearOcr">
+                      Clear Text
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnCopyOcrToMessage" title="Copy this text into Message tab" data-i18n="btnCopyOcrToMessage">
+ Transfer to Message Tab
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="btnScanExtracted">
+                    Run AI Verification on Image & Link
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Preset Samples Gallery -->
+          <div class="ocr-sample-gallery" style="margin-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px;">
+            <div class="gallery-header-row" id="togglePresetGallery">
+              <div>
+                <span class="gallery-title" style="display: flex; align-items: center; gap: 8px;">
+                  <strong>Or Test with 9 Pre-Loaded Real-World Mobile Screenshots</strong>
+                </span>
+                <span class="gallery-subtitle" data-i18n="presetGallerySubtitle">Don't have your own image handy? Click any real-world sample below to test the verification pipeline:</span>
+              </div>
+            </div>
+            <div class="screenshot-cards-grid" id="screenshotCardsGrid" style="margin-top: 12px;">
+              <!-- 9 Screenshot cards -->
+              <button type="button" class="screenshot-card is-fake active" data-sample-key="scam_healthcare" title="Fake Ayushman card screenshot">
+                <div class="ss-card-badge badge-red">FAKE SCAM</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Ayushman ₹450 Fee</strong>
+                  <span>Healthcare WhatsApp Scam</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-fake" data-sample-key="scam_laptop" title="PM free laptop screenshot">
+                <div class="ss-card-badge badge-red">FAKE SCAM</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>PM Free Laptop</strong>
+                  <span>Welfare Viral Forward</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-fake" data-sample-key="scam_utility" title="Electricity bill threat">
+                <div class="ss-card-badge badge-red">FAKE SCAM</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Power Cut Alert</strong>
+                  <span>Electricity SMS Phishing</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-fake" data-sample-key="scam_mudra" title="Fake Mudra Loan stamp duty">
+                <div class="ss-card-badge badge-red">FAKE SCAM</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Mudra ₹1,250 Stamp</strong>
+                  <span>0% Interest Loan Fraud</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-fake" data-sample-key="scam_smartphone" title="Free smartphone courier charge">
+                <div class="ss-card-badge badge-red">FAKE SCAM</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Free 5G Phone</strong>
+                  <span>₹199 Courier Fee Trap</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-genuine" data-sample-key="genuine_pmkisan" title="Official PM-KISAN SMS">
+                <div class="ss-card-badge badge-green">GENUINE</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>PM-KISAN DBT</strong>
+                  <span>Official GoI SMS Notice</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-genuine" data-sample-key="genuine_healthcare" title="Official Ayushman advisory">
+                <div class="ss-card-badge badge-green">GENUINE</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Ayushman ABHA</strong>
+                  <span>Official NHA Advisory</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-genuine" data-sample-key="genuine_sukanya" title="Official Sukanya Samriddhi notice">
+                <div class="ss-card-badge badge-green">GENUINE</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>Sukanya Samriddhi</strong>
+                  <span>India Post Official Notice</span>
+                </div>
+              </button>
+
+              <button type="button" class="screenshot-card is-genuine" data-sample-key="genuine_pmay" title="Official PMAY housing notice">
+                <div class="ss-card-badge badge-green">GENUINE</div>
+                <div class="ss-card-icon"></div>
+                <div class="ss-card-info">
+                  <strong>PMAY Housing</strong>
+                  <span>MoHUA Subsidy Notice</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Verification Results Area (Revealed after AI Scan) -->
+      <div id="resultsContainer" class="results-wrapper hidden" aria-live="polite">
+        
+        <!-- Results Section Header -->
+        <div class="results-section-header">
+          <div class="results-header-left">
+            <span class="results-kicker" data-i18n="resultsKicker">AI Verification Verdict</span>
+            <h2 class="results-heading" data-i18n="resultsHeading">Explainable Analysis & Verification Audit</h2>
+          </div>
+          <div class="results-header-right">
+            <button type="button" class="btn btn-whatsapp-direct btn-sm" id="btnWhatsAppDirect" title="Direct Share Warning on WhatsApp" data-i18n="btnWhatsAppDirect">
+ Send on WhatsApp
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnShareCard" title="Generate Shareable Alert Graphic Card" data-i18n="btnShareCardAlert">
+ Shareable Alert Card
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnNewScan" title="Scan Another Message" data-i18n="btnNewScan">
+ Scan Another
+            </button>
+          </div>
+        </div>
+
+        <!-- Master Verdict Hero Card -->
+        <div id="verdictCard" class="verdict-card status-green">
+          <div class="verdict-main-content">
+            <div class="verdict-icon-box" id="verdictIconWrapper"></div>
+            <div class="verdict-text-block">
+              <div class="verdict-badge-row">
+                <span id="verdictTrafficLight" class="verdict-traffic-light light-green">
+                  <span class="traffic-led"></span>
+                  <span id="verdictTrafficLightText">RIGHT / AUTHENTIC</span>
+                </span>
+                <span id="verdictBadge" class="verdict-badge-pill">STATUS</span>
+                <span id="verdictCategoryBadge" class="verdict-category-pill">Welfare Scheme</span>
+                <span id="verdictEngineBadge" class="verdict-engine-pill">Groq LPU Cloud AI</span>
+                <button type="button" class="btn-voice-readout" id="btnSpeakVerdict" title="Listen to AI Verdict aloud">
+                  <span id="speakIcon"></span> <span id="speakLabel" data-i18n="speakLabel">Listen to Verdict</span>
+                </button>
+              </div>
+              <h3 id="verdictTitle" class="verdict-title">Verdict Title</h3>
+              <p id="verdictDescription" class="verdict-desc">Verdict explanation will show here.</p>
+            </div>
+          </div>
+
+          <!-- Verified Result High Impact Banner -->
+          <div class="truth-verdict-banner is-false" id="truthVerdictBanner">
+            <div class="truth-badge-row">
+              <span class="truth-kicker" data-i18n="truthKicker">VERIFIED RESULT:</span>
+              <span class="truth-stamp-badge" id="truthStampBadge">FALSE / SCAM</span>
+            </div>
+            <div class="truth-main-statement">
+              <div class="truth-question-row">
+                <span class="truth-question" data-i18n="truthQuestionText">Is this information True or False?</span>
+                <span class="truth-answer-highlight" id="truthAnswerHighlight"><strong>FALSE (Scam Detected)</strong></span>
+              </div>
+              <p class="truth-sub-desc" id="truthSubDesc">
+                This message is FALSE. It does not exist in any official Government of India database and contains malicious/fraudulent triggers.
+              </p>
+            </div>
+          </div>
+
+          <div class="verdict-risk-gauge-box">
+            <div class="risk-gauge-header">
+              <span class="risk-gauge-label" data-i18n="riskGaugeLabel">Calculated Fraud Risk</span>
+              <span id="riskGaugeScore" class="risk-gauge-score">0% Risk</span>
+            </div>
+            <div class="risk-bar-container">
+              <div id="riskGaugeFill" class="risk-bar-fill"></div>
+            </div>
+            <div class="risk-scale-labels">
+              <span data-i18n="riskScaleLow">0% Low (Safe)</span>
+              <span data-i18n="riskScaleCaution">50% Caution</span>
+              <span data-i18n="riskScaleCritical">100% Critical</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Verification & Threat Spectrum Analysis -->
+        <section class="palindrome-card" id="palindromeGraphSection" aria-labelledby="palTitleH">
+          <div class="palindrome-head">
+            <div class="palindrome-title-wrap">
+              <span class="palindrome-icon"></span>
+              <div>
+                <h4 class="palindrome-title" id="palTitleH" data-i18n="palindromeGraphTitle">Official Verification & Threat Spectrum Analysis</h4>
+                <p class="palindrome-subtitle" data-i18n="palindromeGraphSubtitle">
+                  Visual Evidence Balance: Official Government Records vs Detected Fraud Signals
+                </p>
+              </div>
+            </div>
+            <div class="palindrome-equilibrium-badge is-scam" id="palEquilibriumBadge">
+ Scam Risk Tilt
+            </div>
+          </div>
+
+          <div class="palindrome-visual">
+            <div class="palindrome-wings-header">
+              <div class="wing-tag wing-genuine">
+                <span class="wing-dot dot-green">●</span>
+                <strong data-i18n="wingGenuineTitle">GENUINE GOVERNMENT PROGRAM</strong>
+                <span class="wing-score-val" id="wingGenuineScore">0%</span>
+              </div>
+              <div class="wing-axis-center">
+                <span data-i18n="axisEquilibrium">EQUILIBRIUM (0)</span>
+              </div>
+              <div class="wing-tag wing-scam">
+                <span class="wing-score-val" id="wingScamScore">0%</span>
+                <strong data-i18n="wingScamTitle">DETECTED FRAUD INDICATORS</strong>
+                <span class="wing-dot dot-red">●</span>
+              </div>
+            </div>
+
+            <div class="pal-bar-track">
+              <div class="pal-half pal-genuine-half">
+                <div class="pal-fill-bar pal-fill-genuine" id="palBarGenuine"></div>
+              </div>
+              <div class="pal-center-divider" title="Zero Point"></div>
+              <div class="pal-half pal-scam-half">
+                <div class="pal-fill-bar pal-fill-scam" id="palBarScam"></div>
+              </div>
+            </div>
+
+            <div class="pal-readout-row">
+              <span class="pal-readout-side genuine-text" id="palGenuineSummary">0 Authentic Factors</span>
+              <span class="pal-readout-verdict" id="palVerdictSummary">Awaiting Scan...</span>
+              <span class="pal-readout-side scam-text" id="palScamSummary">0 Red Flags</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Official Verified Portal Access -->
+        <section class="official-verification-guidance-section" aria-label="Official Verification Portals">
+          <div class="ovg-card">
+            <div class="ovg-header">
+              <span class="ovg-emblem"></span>
+              <div class="ovg-title-block">
+                <span class="ovg-kicker" data-i18n="ovgKicker">GROUND TRUTH CROSS-REFERENCE</span>
+                <h3 class="ovg-heading" data-i18n="ovgHeading">Official Government of India Scheme Gateway</h3>
+              </div>
+            </div>
+
+            <div class="ovg-primary-box">
+              <div class="ovg-shield-icon"></div>
+              <div class="ovg-link-info">
+                <span class="ovg-link-label" id="ovgPortalName" data-i18n="verifyScheme">Official Portal of this Scheme:</span>
+                <a href="https://myscheme.gov.in" target="_blank" rel="noopener noreferrer" class="ovg-link-url" id="ovgPortalUrl">
+                  https://myscheme.gov.in
+                </a>
+              </div>
+              <a href="https://myscheme.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-primary ovg-action-btn" id="ovgActionBtn" data-i18n="btnOpenOfficial">
+ Open Official Portal (.gov.in) ↗
+              </a>
+            </div>
+
+            <div class="ovg-secondary-grid">
+              <a href="https://www.myscheme.gov.in" target="_blank" rel="noopener noreferrer" class="ovg-quick-link">
+                <span class="oql-icon"></span>
+                <div class="oql-text">
+                  <strong>myScheme National Portal</strong>
+                  <span>myscheme.gov.in</span>
+                </div>
+                <span class="oql-arrow">↗</span>
+              </a>
+              <a href="https://factcheck.pib.gov.in" target="_blank" rel="noopener noreferrer" class="ovg-quick-link">
+                <span class="oql-icon"></span>
+                <div class="oql-text">
+                  <strong>PIB Fact Check Portal</strong>
+                  <span>factcheck.pib.gov.in</span>
+                </div>
+                <span class="oql-arrow">↗</span>
+              </a>
+              <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="ovg-quick-link">
+                <span class="oql-icon"></span>
+                <div class="oql-text">
+                  <strong>National Cyber Crime Portal</strong>
+                  <span>cybercrime.gov.in (Helpline: 1930)</span>
+                </div>
+                <span class="oql-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Citizen Safety Guide: Prevention & What You Should Do -->
+        <section class="prevention-action-section" id="preventionSection" aria-labelledby="preventionTitleH">
+          <div class="prevention-header">
+            <div class="prevention-icon"></div>
+            <div>
+              <h3 class="prevention-title" id="preventionTitleH" data-i18n="preventionSectionTitle">Citizen Safety Guide: Prevention & What You Should Do</h3>
+              <p class="prevention-subtitle" data-i18n="preventionSectionSubtitle">
+                Essential precautions to protect yourself and family from financial fraud and fake schemes
+              </p>
+            </div>
+          </div>
+
+          <div class="prevention-grid">
+            <div class="prevention-card do-not-card">
+              <div class="prevention-card-head">
+                <span class="p-card-badge badge-red" data-i18n="pCardDoNotBadge">STRICTLY AVOID</span>
+                <h4 class="p-card-title" data-i18n="pCardDoNotTitle">What NOT To Do (Prevention)</h4>
+              </div>
+              <ul class="prevention-list">
+                <li><span class="plist-icon"></span><div><strong>Never Pay Any Fee:</strong> Genuine government schemes NEVER ask for registration, processing, stamp, or courier fees.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Never Share OTP or Bank Info:</strong> Never share Aadhaar OTP, bank account numbers, or UPI PINs.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Do Not Click Unofficial Links:</strong> Avoid domains ending in <code>.online</code>, <code>.xyz</code>, <code>.top</code>, or downloading APKs.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Do Not Forward Unverified Messages:</strong> Break the misinformation chain on WhatsApp and Telegram.</div></li>
+              </ul>
+            </div>
+
+            <div class="prevention-card do-card">
+              <div class="prevention-card-head">
+                <span class="p-card-badge badge-green" data-i18n="pCardDoBadge">RECOMMENDED ACTIONS</span>
+                <h4 class="p-card-title" data-i18n="pCardDoTitle">What You SHOULD Do</h4>
+              </div>
+              <ul class="prevention-list">
+                <li><span class="plist-icon"></span><div><strong>Cross-Check on .gov.in:</strong> Only verify through official portals ending with <code>.gov.in</code> or <code>.nic.in</code>.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Search on myScheme.gov.in:</strong> Verify real eligibility criteria on the Central Scheme Portal.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Report Fraud Immediately:</strong> If you lost money, dial <strong>1930</strong> or register at <strong>cybercrime.gov.in</strong>.</div></li>
+                <li><span class="plist-icon"></span><div><strong>Warn the Sender:</strong> Inform the person who sent this forward that it is an audited scam.</div></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Benefit & Fee Mismatch Alert Banner -->
+        <div id="benefitMismatchCard" class="benefit-mismatch-banner hidden">
+          <div class="mismatch-banner-icon"></div>
+          <div class="mismatch-banner-body">
+            <div class="mismatch-badge-row">
+              <span class="mismatch-status-pill" data-i18n="mismatchStatusPill">GROUND TRUTH BENEFIT MISMATCH</span>
+              <span id="mismatchMultiplierBadge" class="mismatch-multiplier-pill">Exaggerated Claim</span>
+            </div>
+            <h4 id="mismatchTitle" class="mismatch-heading" data-i18n="mismatchTitle">Claim Exceeds Official Government Limit!</h4>
+            <p id="mismatchDetails" class="mismatch-desc">Explanation of discrepancy.</p>
+            <div class="mismatch-vs-box">
+              <div class="vs-claimed">
+                <span class="vs-label" data-i18n="vsClaimedLabel">Claimed in Forward:</span>
+                <span id="mismatchClaimedVal" class="vs-num text-red">₹25,000</span>
+              </div>
+              <span class="vs-separator">≠</span>
+              <div class="vs-official">
+                <span class="vs-label" data-i18n="vsOfficialLabel">Official Real Cap (myScheme.gov.in):</span>
+                <span id="mismatchOfficialVal" class="vs-num text-green">₹6,000 / year</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Phrase Highlighting Box -->
+        <div id="highlightedEvidenceCard" class="highlighted-evidence-card">
+          <div class="highlighted-evidence-header">
+            <div class="highlighted-header-left">
+              <span class="highlighted-icon"></span>
+              <h4 class="highlighted-title" data-i18n="highlightedTitle">Original Message with Flagged Suspicious Phrases</h4>
+            </div>
+            <span class="highlighted-subtitle" data-i18n="highlightedSubtitle">Colored tags indicate detected scam triggers & social engineering tactics</span>
+          </div>
+          <div id="highlightedTextDisplay" class="highlighted-text-body"></div>
+        </div>
+
+        <!-- 3-Pillar Explainable Evidence & Action Grid -->
+        <div class="verdict-three-pillars">
+          <!-- Pillar 1 -->
+          <div class="pillar-card pillar-evidence">
+            <div class="pillar-header">
+              <div class="pillar-title-group">
+                <span class="pillar-icon"></span>
+                <h4 class="pillar-title" data-i18n="pillar1Title">1. AI Detected Indicators</h4>
+              </div>
+              <span id="pillarEvidenceCountBadge" class="pillar-count-badge">0 Found</span>
+            </div>
+            <div class="pillar-body" id="pillarEvidenceBody"></div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="pillar-card pillar-groundtruth">
+            <div class="pillar-header">
+              <div class="pillar-title-group">
+                <span class="pillar-icon"></span>
+                <h4 class="pillar-title" data-i18n="pillar2Title">2. Government Ground Truth</h4>
+              </div>
+              <span id="pillarGroundTruthBadge" class="pillar-status-badge badge-green" data-i18n="pillar2Badge">Verified DB</span>
+            </div>
+            <div class="pillar-body" id="pillarGroundTruthBody"></div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="pillar-card pillar-actions">
+            <div class="pillar-header">
+              <div class="pillar-title-group">
+                <span class="pillar-icon"></span>
+                <h4 class="pillar-title" data-i18n="pillar3Title">3. Citizen Action & Safety Guide</h4>
+              </div>
+              <span class="pillar-status-badge badge-blue" data-i18n="pillar3Badge">Safe Protocol</span>
+            </div>
+            <div class="pillar-body">
+              <ul id="safetyAdvisoryList" class="safety-action-list"></ul>
+              <div class="pillar-action-buttons">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm w-full" id="btnVisitOfficial" data-i18n="btnVisitOfficial">
+ Open Official Portal (.gov.in) ↗
+                </a>
+                <button type="button" class="btn btn-danger btn-sm w-full" id="btnReportScam" data-i18n="btnReportScam">
+ File Cyber Fraud Report (1930)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Multi-Step Scanning Progress Modal -->
+  <div id="scannerProgressModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalScanTitle">
+    <div class="modal-content">
+      <h3 id="modalScanTitle" class="modal-title" style="font-size: 1.25rem;" data-i18n="scanningTitle">
+        AI Analysis in Progress...
+      </h3>
+      <div class="scanner-steps-list">
+        <div id="scanStep1" class="scan-step"><span class="scan-step-indicator"></span><span data-i18n="step1">1. Ingesting & Tokenizing Text Content...</span></div>
+        <div id="scanStep2" class="scan-step"><span class="scan-step-indicator"></span><span data-i18n="step2">2. NLP Entity & Claim Extraction...</span></div>
+        <div id="scanStep3" class="scan-step"><span class="scan-step-indicator"></span><span data-i18n="step3">3. Detecting Scam Indicators & Risk Heuristics...</span></div>
+        <div id="scanStep4" class="scan-step"><span class="scan-step-indicator"></span><span data-i18n="step4">4. Cross-referencing Official Government Knowledge Base...</span></div>
+        <div id="scanStep5" class="scan-step"><span class="scan-step-indicator"></span><span data-i18n="step5">5. Synthesizing Explainable Verdict & Guidance...</span></div>
+      </div>
+      <div class="progress-track">
+        <div id="progressBarFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cyber Crime Report Incident Modal -->
+  <div id="cyberReportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalReportTitle">
+    <div class="modal-content" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 id="modalReportTitle" class="modal-title" style="color: #fca5a5;" data-i18n="cyberModalTitle">
+ National Cyber Crime Portal Incident Draft
+        </h3>
+        <button type="button" class="modal-close-btn" id="btnCloseCyberModal" aria-label="Close Modal">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+        Use this pre-filled incident template to report this fraudulent scheme to the <strong>National Cyber Crime Reporting Portal</strong> (Helpline 1930 / <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>):
+      </p>
+      <textarea id="cyberReportText" class="textarea-control" style="min-height: 220px; font-family: monospace; font-size: 0.85rem;" readonly></textarea>
+      <div class="form-action-row" style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCopyCyberReport" data-i18n="btnCopyCyberReport">
+ Copy Incident Report
+        </button>
+        <a href="tel:1930" class="btn btn-primary btn-sm" data-i18n="btnDial1930">
+ Dial 1930 Helpline
+        </a>
+        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" data-i18n="btnOpenCybercrime">
+          Open cybercrime.gov.in ↗
+        </a>
+      </div>
+      <div style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 8px; padding: 14px; margin-top: 14px;">
+        <h4 style="color: #38bdf8; font-size: 0.95rem; margin-bottom: 6px;" data-i18n="dbFilingHeader">File Complaint Directly to Platform Database:</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <input type="text" id="reportCitizenName" class="auth-form-input" placeholder="Your Name" style="padding: 7px 10px; font-size: 0.85rem;" data-i18n-placeholder="reportCitizenNamePlaceholder">
+          <input type="text" id="reportCitizenContact" class="auth-form-input" placeholder="Phone or Email" style="padding: 7px 10px; font-size: 0.85rem;" data-i18n-placeholder="reportCitizenContactPlaceholder">
+        </div>
+        <div class="form-action-row" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSubmitDbReport" data-i18n="btnSubmitDbReport">
+ Log Incident to Database & Generate Ack No.
+          </button>
+        </div>
+        <div id="dbReportAckBox" class="hidden" style="margin-top: 10px; padding: 10px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shareable Fact-Check Graphic Alert Card Modal -->
+  <div id="shareCardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalShareCardTitle">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 id="modalShareCardTitle" class="modal-title" style="color: #f59e0b; display: flex; align-items: center; gap: 8px;">
+ Shareable Citizen "Fake Alert" Graphic Card
+        </h3>
+        <button type="button" class="modal-close-btn" id="btnCloseShareCardModal" aria-label="Close Modal">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;" data-i18n="shareModalSubtitle">
+        Generate and forward this verified alert image directly to WhatsApp groups and family chats to stop the viral spread of this scam.
+      </p>
+      <div class="share-card-canvas-container" style="background: #0b141a; padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);">
+        <canvas id="shareAlertCanvas" width="1200" height="630" style="width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);"></canvas>
+      </div>
+      <div class="form-action-row" style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnDownloadAlertImage" data-i18n="btnDownloadAlertImage">Download Image (PNG)</button>
+        <button type="button" class="btn btn-whatsapp-direct btn-sm" id="btnWhatsAppShareModal" data-i18n="btnWhatsAppShareModal">Forward to WhatsApp</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCopyAlertText" data-i18n="btnCopyAlertText">Copy Text Advisory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Groq API Key Config Modal -->
+  <div id="groqKeyModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalGroqTitle">
+    <div class="modal-content" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 id="modalGroqTitle" class="modal-title" style="color: #38bdf8; display: flex; align-items: center; gap: 8px;" data-i18n="groqModalTitle">
+ Groq LPU Cloud AI Settings
+        </h3>
+        <button type="button" class="modal-close-btn" id="btnCloseGroqModal" aria-label="Close Modal">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+        InfoShield connects directly to <strong>Groq's Ultra-Fast LPU Cloud</strong> running <code>qwen/qwen3.8-27b</code> for instant deep reasoning, zero-shot entity extraction, and scam analysis.
+      </p>
+      <div style="margin-bottom: 14px;">
+        <label for="groqApiKeyInput" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main);" data-i18n="groqApiKeyLabel">
+          Groq API Key (Stored securely in browser localStorage):
+        </label>
+        <input type="password" id="groqApiKeyInput" class="url-input-field" placeholder="gsk_..." style="width: 100%; font-family: monospace; font-size: 0.88rem;">
+      </div>
+      <div style="font-size: 0.82rem; color: #10b981; margin-bottom: 16px; display: flex; align-items: center; gap: 6px;" id="groqKeyStatusMsg">
+        <span>Key active • Model: <strong>qwen/qwen3.8-27b</strong> on Groq LPU</span>
+      </div>
+      <div class="form-action-row" style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnResetGroqKey" data-i18n="btnResetGroqKey">Reset Default Key</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveGroqKey" data-i18n="btnSaveGroqKey">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citizen Authentication Modal -->
+  <div id="citizenAuthModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+    <div class="modal-content auth-modal-card" style="max-width: 520px;">
+      <div class="modal-header auth-modal-header">
+        <div class="auth-modal-title-box">
+          <span class="auth-modal-badge" data-i18n="authModalBadge">National Cyber Defense</span>
+          <h3 id="modalAuthTitle" class="modal-title auth-modal-title">
+            Citizen Security Portal
+          </h3>
+          <p class="auth-modal-subtitle" data-i18n="authModalSubtitle">Access your verified incident filings & AI fraud defense record</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseAuthModal" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <div id="authGuestView">
+        <div class="auth-demo-shortcut-banner">
+          <div class="demo-shortcut-text">
+            <strong data-i18n="demoShortcutTitle">Instant Evaluator Access</strong>
+            <span data-i18n="demoShortcutDesc">Test the full Citizen Portal without typing credentials</span>
+          </div>
+          <button type="button" class="btn-demo-quickfill" id="btnDemoLogin" data-i18n="btnDemoLogin">
+            1-Click Demo Login
+          </button>
+        </div>
+        <div class="auth-tabs-nav">
+          <button type="button" class="auth-tab-btn active" id="tabAuthLogin">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabAuthRegister">Create Account</button>
+        </div>
+        <div id="authStatusAlert" class="auth-status-msg hidden"></div>
+        <form id="formLogin" class="auth-form-body" onsubmit="return false;">
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="loginEmail" data-i18n="labelEmail">Citizen ID / Email:</label>
+            <div class="auth-input-wrapper">
+              <span class="auth-field-icon"></span>
+              <input type="text" id="loginEmail" class="auth-form-input has-icon" placeholder="Enter ID or email" required autocomplete="username">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="loginPassword" data-i18n="labelPassword">Password:</label>
+            <div class="auth-input-wrapper">
+              <span class="auth-field-icon"></span>
+              <input type="password" id="loginPassword" class="auth-form-input has-icon has-toggle" placeholder="Enter password" required autocomplete="current-password">
+              <button type="button" class="btn-toggle-password" id="btnToggleLoginPass" title="Toggle password">Show</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary w-full btn-auth-submit" id="btnSubmitLogin">
+            Sign In to Citizen Portal
+          </button>
+        </form>
+
+        <form id="formRegister" class="auth-form-body hidden" onsubmit="return false;">
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regName">Full Name:</label>
+            <div class="auth-input-wrapper">
+              <span class="auth-field-icon"></span>
+              <input type="text" id="regName" class="auth-form-input has-icon" placeholder="e.g. Rajesh Kumar" required autocomplete="name">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regEmail">Citizen ID / Email:</label>
+            <div class="auth-input-wrapper">
+              <span class="auth-field-icon"></span>
+              <input type="text" id="regEmail" class="auth-form-input has-icon" placeholder="e.g. rajesh@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="regPassword">Password (min 6 chars):</label>
+            <div class="auth-input-wrapper">
+              <span class="auth-field-icon"></span>
+              <input type="password" id="regPassword" class="auth-form-input has-icon has-toggle" placeholder="Create a secure password" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" id="btnToggleRegPass" title="Toggle password">Show</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary w-full btn-auth-submit" id="btnSubmitRegister">
+            Create Citizen Account & Sign In
+          </button>
+        </form>
+      </div>
+
+      <div id="authUserView" class="hidden">
+        <div class="auth-profile-card">
+          <div class="auth-profile-avatar-box"><span class="auth-profile-avatar-text" id="userProfileAvatar">AS</span></div>
+          <div class="auth-profile-details">
+            <div class="auth-profile-name-row"><strong id="userProfileName" class="auth-profile-name">Citizen</strong></div>
+            <span id="userProfileEmail" class="auth-profile-email">citizen@example.com</span>
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCloseAuthModalSuccess">Close</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnQuickLogout" style="font-size: 0.78rem; padding: 4px 10px; color: #ef4444;">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scheme Details Modal (Opened by View Details button on Smart Keyword Search Cards) -->
+  <div id="schemeDetailsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="schemeModalTitle">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 14px; margin-bottom: 16px;">
+        <div>
+          <span id="schemeModalCategoryBadge" class="scheme-directory-badge" style="margin-bottom: 6px; display: inline-block;">Category</span>
+          <h3 id="schemeModalTitle" class="modal-title" style="font-size: 1.3rem; color: #ffffff;">Scheme Name</h3>
+          <p id="schemeModalSubcategory" style="font-size: 0.82rem; color: #38bdf8; margin-top: 2px;">Subcategory</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseSchemeDetailsModal" aria-label="Close Scheme Details">&times;</button>
+      </div>
+      <div id="schemeModalBody" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; line-height: 1.55;"></div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand-header">
+          <img src="assets/logo.jpg" alt="InfoShield Logo" class="footer-logo">
+          <strong>InfoShield</strong>
+        </div>
+        <p class="footer-desc" data-i18n="footerText">
+          National Citizen Safety Initiative • AI-Powered Detection of Fake Government Schemes & Misinformation.
+        </p>
+        <div class="footer-helpline-box">
+          <span class="helpline-badge">National Cyber Helpline: <strong>1930</strong></span>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="helpline-link">cybercrime.gov.in ↗</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Verification Tools</h4>
+        <ul>
+          <li><a href="verify.html">AI Message Verifier</a></li>
+          <li><a href="verify.html#ocr">Screenshot OCR Scanner</a></li>
+          <li><a href="schemes.html">Official Schemes Directory</a></li>
+          <li><a href="report.html">Report Fraud (1930)</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Citizen Resources</h4>
+        <ul>
+          <li><a href="schemes.html">myScheme Central Portal</a></li>
+          <li><a href="report.html">1930 Cyber Protocol</a></li>
+          <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in ↗</a></li>
+          <li><a href="https://factcheck.pib.gov.in" target="_blank" rel="noopener noreferrer">PIB Fact Check ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Academic Project</h4>
+        <ul>
+          <li><span>ABESIT Ghaziabad</span></li>
+          <li><span>AKTU Lucknow</span></li>
+          <li><span>Session 2026-27</span></li>
+          <li><span>CSE Department</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="container footer-bottom-inner">
+        <span>Digital India • Dr. A.P.J. Abdul Kalam Technical University (AKTU) • ABESIT CSE</span>
+        <span>Mini Project ID: <code>2026-27CSEMPID003</code></span>
+        <nav class="footer-legal" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Notification Toast -->
+  <div id="globalToast" class="global-toast hidden" role="alert" aria-live="polite">
+    <span class="global-toast-icon" id="globalToastIcon"></span>
+    <span class="global-toast-msg" id="globalToastMsg">Successfully Signed in!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data/schemes.js"></script>
+  <script src="js/data/scam_database.js"></script>
+  <script src="js/data/translations.js"></script>
+  <script src="js/data/translations_dravidian.js"></script>
+  <script src="js/data/translations_ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/groq.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
