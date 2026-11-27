@@ -42,8 +42,9 @@ class Config:
     GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
     GROQ_MODEL = "llama-3.3-70b-versatile"
 
-    # Static/Frontend directory mapping (points to dedicated frontend/ folder)
-    FRONTEND_DIR = (BASE_DIR.parent / "frontend") if (BASE_DIR.parent / "frontend").exists() else BASE_DIR.parent
+    # Static/Frontend directory mapping (points to dedicated frontend/ folder).
+    # None when frontend/ is absent, e.g. a Vercel project whose Root Directory is backend/.
+    FRONTEND_DIR = (BASE_DIR.parent / "frontend") if (BASE_DIR.parent / "frontend").is_dir() else None
 
 
 class DevelopmentConfig(Config):

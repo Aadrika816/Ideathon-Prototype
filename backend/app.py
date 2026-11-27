@@ -32,7 +32,9 @@ def create_app(config_name: str = None) -> Flask:
     Application factory pattern to configure and return the Flask application.
     """
     if not config_name:
-        config_name = os.getenv("FLASK_ENV", "development").lower()
+        # Deployed on Vercel: never run with debug on (it turns errors into crashes)
+        default_env = "production" if os.getenv("VERCEL") else "development"
+        config_name = os.getenv("FLASK_ENV", default_env).lower()
 
     app = Flask(__name__, static_folder=None)
     config_class = config_by_name.get(config_name, config_by_name["default"])
@@ -58,7 +60,16 @@ def create_app(config_name: str = None) -> Flask:
     init_db(app)
 
     # Frontend Static File Serving Routes
-    frontend_dir = app.config.get("FRONTEND_DIR", Path(__file__).resolve().parent.parent)
+    # None when frontend/ was not deployed alongside backend/. Never fall back to
+    # another directory: that would expose backend source files over HTTP.
+    frontend_dir = app.config.get("FRONTEND_DIR")
+
+    def frontend_missing():
+        return (
+            "InfoShield frontend files are not deployed. The API is available under /api/.",
+            404,
+            {"Content-Type": "text/plain; charset=utf-8"},
+        )
 
     @app.route("/", defaults={"path": ""})
     @app.route("/<path:path>")
@@ -67,6 +78,9 @@ def create_app(config_name: str = None) -> Flask:
         # Check if requesting an API endpoint that wasn't matched
         if path.startswith("api/"):
             return jsonify({"success": False, "error": f"API endpoint '/{path}' not found."}), 404
+
+        if not frontend_dir:
+            return frontend_missing()
 
         target_file = Path(frontend_dir) / path
         if path and target_file.exists() and not target_file.is_dir():
@@ -91,6 +105,8 @@ def create_app(config_name: str = None) -> Flask:
     def not_found(e):
         if request.path.startswith("/api/"):
             return jsonify({"success": False, "error": f"Endpoint '{request.path}' not found"}), 404
+        if not frontend_dir:
+            return frontend_missing()
         return send_from_directory(frontend_dir, "index.html")
 
     @app.errorhandler(405)
