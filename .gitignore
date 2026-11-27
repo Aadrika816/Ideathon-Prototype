@@ -13,3 +13,6 @@ __pycache__/
 
 # Local tooling
 .claude/
+
+# Vercel CLI
+.vercel
